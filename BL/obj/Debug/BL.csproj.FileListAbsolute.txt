@@ -1,0 +1,6 @@
+C:\Users\Admin2026\Documents\Proyecto\CalculadoraDeIVA\BL\bin\Debug\BL.dll
+C:\Users\Admin2026\Documents\Proyecto\CalculadoraDeIVA\BL\bin\Debug\BL.pdb
+C:\Users\Admin2026\Documents\Proyecto\CalculadoraDeIVA\BL\obj\Debug\BL.csproj.AssemblyReference.cache
+C:\Users\Admin2026\Documents\Proyecto\CalculadoraDeIVA\BL\obj\Debug\BL.csproj.CoreCompileInputs.cache
+C:\Users\Admin2026\Documents\Proyecto\CalculadoraDeIVA\BL\obj\Debug\BL.dll
+C:\Users\Admin2026\Documents\Proyecto\CalculadoraDeIVA\BL\obj\Debug\BL.pdb
