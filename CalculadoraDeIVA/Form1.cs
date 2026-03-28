@@ -45,8 +45,8 @@ namespace CalculadoraDeIVA
             PvValor_textBox.KeyPress += SoloEnteros_KeyPress;
             PvMes_textBox.KeyPress += SoloEnteros_KeyPress;
 
-            // Nuevo Label de resultado
-            PvResultado_label.Click += ResultadoLabel_Click;
+            // Evento para disparo instantáneo
+            DosPvs_checkBox.CheckedChanged += DosPvs_checkBox_CheckedChanged;
 
             PvMasResultado_label.Click += ResultadoLabel_Click;
             PvMenorResultado_label.Click += ResultadoLabel_Click;
@@ -63,58 +63,16 @@ namespace CalculadoraDeIVA
 
         private void Calcular_Boton_Click(object sender, EventArgs e)
         {
-            try
+            ProcesarCalculos();
+        }
+
+        // Evento instantáneo del CheckBox
+        private void DosPvs_checkBox_CheckedChanged(object sender, EventArgs e)
+        {
+            // Solo procesa si ya hay valores ingresados (ej. si Venta Total no está vacío)
+            if (!string.IsNullOrEmpty(Vt_label.Text))
             {
-                decimal cf = ObtenerValor(Cf_TextBox);
-                decimal ret1 = ObtenerValor(Retenciones1_TextBox);
-                decimal ret2 = ObtenerValor(Retenciones2_TextBox);
-                decimal map = ObtenerValor(Map_TextBox);
-
-                decimal debitoFiscal = logica.CalcularDebitoFiscal(cf, ret1, ret2, map);
-                decimal ventaTotal = logica.CalcularVentaTotal(debitoFiscal);
-                decimal diferencia = logica.CalcularDiferencia(debitoFiscal, cf);
-
-                // Asignación a Labels con formato 0.000.000,00
-                ResultadoDF_label.Text = debitoFiscal.ToString("N2", culture);
-                Vt_label.Text = ventaTotal.ToString("N2", culture);
-                DfCf_label.Text = diferencia.ToString("N2", culture);
-
-                // --- NUEVO CÁLCULO PUNTO DE VENTA ---
-                int pvValor = 0;
-                int pvMes = 0;
-
-                // Intentamos convertir a entero, limpiando cualquier punto/coma por si el usuario pega datos
-                int.TryParse(PvValor_textBox.Text.Replace(".", "").Replace(",", ""), out pvValor);
-                int.TryParse(PvMes_textBox.Text.Replace(".", "").Replace(",", ""), out pvMes);
-
-                int resultadoPV = logica.CalcularPuntoVenta(pvValor, pvMes);
-
-                // Mostramos el resultado (como es entero, no lleva decimales)
-                PvResultado_label.Text = resultadoPV.ToString();
-
-                // --- NUEVA LÓGICA DE DIVISIÓN POR CHECKBOX ---
-                if (DosPvs_checkBox.Checked)
-                {
-                    decimal pMas, rMas, pMenor, rMenor;
-                    logica.CalcularDivisionVenta(ventaTotal, out pMas, out rMas, out pMenor, out rMenor);
-
-                    // Mostramos los porcentajes (Ej: 62,45%)
-                    PvMas_label.Text = pMas.ToString("F2", culture) + "%";
-                    PvMenor_label.Text = pMenor.ToString("F2", culture) + "%";
-
-                    // Mostramos los montos resultantes
-                    PvMasResultado_label.Text = rMas.ToString("N2", culture);
-                    PvMenorResultado_label.Text = rMenor.ToString("N2", culture);
-                }
-                else
-                {
-                    // Si no está marcado, limpiamos los labels de división
-                    LimpiarLabelsDivision();
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error: " + ex.Message);
+                ProcesarCalculos();
             }
         }
 
@@ -235,6 +193,55 @@ namespace CalculadoraDeIVA
             }
         }
 
+        // Este método se encargará de toda la ejecución
+        private void ProcesarCalculos()
+        {
+            try
+            {
+                // 1. Cálculos base de IVA
+                decimal cf = ObtenerValor(Cf_TextBox);
+                decimal ret1 = ObtenerValor(Retenciones1_TextBox);
+                decimal ret2 = ObtenerValor(Retenciones2_TextBox);
+                decimal map = ObtenerValor(Map_TextBox);
+
+                decimal debitoFiscal = logica.CalcularDebitoFiscal(cf, ret1, ret2, map);
+                decimal ventaTotal = logica.CalcularVentaTotal(debitoFiscal);
+                decimal diferencia = logica.CalcularDiferencia(debitoFiscal, cf);
+
+                // Mostrar resultados principales
+                ResultadoDF_label.Text = debitoFiscal.ToString("N2", culture);
+                Vt_label.Text = ventaTotal.ToString("N2", culture);
+                DfCf_label.Text = diferencia.ToString("N2", culture);
+
+                // 2. Cálculos de Punto de Venta (Enteros)
+                int pvValor = 0, pvMes = 0;
+                int.TryParse(PvValor_textBox.Text.Replace(".", "").Replace(",", ""), out pvValor);
+                int.TryParse(PvMes_textBox.Text.Replace(".", "").Replace(",", ""), out pvMes);
+                PvResultado_label.Text = logica.CalcularPuntoVenta(pvValor, pvMes).ToString();
+
+                // 3. Lógica de División Aleatoria (La que quieres instantánea)
+                if (DosPvs_checkBox.Checked && ventaTotal > 0)
+                {
+                    decimal pMas, rMas, pMenor, rMenor;
+                    logica.CalcularDivisionVenta(ventaTotal, out pMas, out rMas, out pMenor, out rMenor);
+
+                    PvMas_label.Text = pMas.ToString("F2", culture) + "%";
+                    PvMasResultado_label.Text = rMas.ToString("N2", culture);
+                    PvMenor_label.Text = pMenor.ToString("F2", culture) + "%";
+                    PvMenorResultado_label.Text = rMenor.ToString("N2", culture);
+                }
+                else
+                {
+                    LimpiarLabelsDivision();
+                }
+            }
+            catch (Exception ex)
+            {
+                // Solo mostramos error si realmente hay un fallo crítico
+                Console.WriteLine("Error en cálculo: " + ex.Message);
+            }
+        }
+
         private void SoloNumeros_KeyPress(object sender, KeyPressEventArgs e)
         {
             // Bloquea cualquier cosa que no sea número, borrar, coma o punto
@@ -251,34 +258,47 @@ namespace CalculadoraDeIVA
 
         private void Limpiar_Boton_Click(object sender, EventArgs e)
         {
-            // Limpiamos los campos de entrada
+            // Ejecutamos la limpieza parcial
+            LimpiarCampos(conservarMes: true);
+
+            // El foco vuelve al primer campo para agilizar
+            Cf_TextBox.Focus();
+        }
+
+        private void LimpiarTodo_Boton_Click(object sender, EventArgs e)
+        {
+            // Ejecutamos la limpieza total
+            LimpiarCampos(conservarMes: false);
+
+            Cf_TextBox.Focus();
+        }
+
+        // Método centralizado de limpieza para evitar repetir código
+        private void LimpiarCampos(bool conservarMes)
+        {
+            // 1. Limpiar TextBoxes de IVA
             Cf_TextBox.Clear();
             Retenciones1_TextBox.Clear();
             Retenciones2_TextBox.Clear();
             Map_TextBox.Clear();
 
-            // Limpiamos los campos de resultados
-            //Df_TextBox.Clear();
-            //Vt_TextBox.Clear();
-            //Cfdf_TextBox.Clear();
+            // 2. Limpiar Punto de Venta
+            PvValor_textBox.Clear();
 
-            // Limpiar Labels
+            if (!conservarMes)
+            {
+                PvMes_textBox.Clear();
+            }
+
+            // 3. Limpiar Labels de resultados principales
             ResultadoDF_label.Text = string.Empty;
             Vt_label.Text = string.Empty;
             DfCf_label.Text = string.Empty;
-
-            PvValor_textBox.Clear();
-            PvMes_textBox.Clear();
             PvResultado_label.Text = string.Empty;
 
-            // Resetear CheckBox
+            // 4. Resetear CheckBox y sus labels (esto dispara el evento instantáneo)
             DosPvs_checkBox.Checked = false;
-
-            // Limpiar Labels de división
             LimpiarLabelsDivision();
-
-            // Opcional: poner el foco en el primer cuadro de texto
-            Cf_TextBox.Focus();
         }
     }
 }

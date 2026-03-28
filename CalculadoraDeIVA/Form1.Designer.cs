@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             this.Calcular_Boton = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
             this.Cf_TextBox = new System.Windows.Forms.TextBox();
@@ -49,7 +50,7 @@
             this.PvMenorResultado_label = new System.Windows.Forms.Label();
             this.PvMas_label = new System.Windows.Forms.Label();
             this.PvMenor_label = new System.Windows.Forms.Label();
-            this.button1 = new System.Windows.Forms.Button();
+            this.LimpiarTodo_Boton = new System.Windows.Forms.Button();
             this.PvValor_textBox = new System.Windows.Forms.TextBox();
             this.label15 = new System.Windows.Forms.Label();
             this.label16 = new System.Windows.Forms.Label();
@@ -68,7 +69,7 @@
             // 
             // Calcular_Boton
             // 
-            this.Calcular_Boton.Location = new System.Drawing.Point(157, 361);
+            this.Calcular_Boton.Location = new System.Drawing.Point(176, 306);
             this.Calcular_Boton.Name = "Calcular_Boton";
             this.Calcular_Boton.Size = new System.Drawing.Size(164, 23);
             this.Calcular_Boton.TabIndex = 0;
@@ -173,7 +174,7 @@
             // 
             // Limpiar_Boton
             // 
-            this.Limpiar_Boton.Location = new System.Drawing.Point(332, 361);
+            this.Limpiar_Boton.Location = new System.Drawing.Point(351, 306);
             this.Limpiar_Boton.Name = "Limpiar_Boton";
             this.Limpiar_Boton.Size = new System.Drawing.Size(164, 23);
             this.Limpiar_Boton.TabIndex = 21;
@@ -269,14 +270,15 @@
             this.PvMenor_label.TabIndex = 29;
             this.PvMenor_label.Text = "00.00 %";
             // 
-            // button1
+            // LimpiarTodo_Boton
             // 
-            this.button1.Location = new System.Drawing.Point(511, 361);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(164, 23);
-            this.button1.TabIndex = 31;
-            this.button1.Text = "LIMPIAR TODO";
-            this.button1.UseVisualStyleBackColor = true;
+            this.LimpiarTodo_Boton.Location = new System.Drawing.Point(530, 306);
+            this.LimpiarTodo_Boton.Name = "LimpiarTodo_Boton";
+            this.LimpiarTodo_Boton.Size = new System.Drawing.Size(164, 23);
+            this.LimpiarTodo_Boton.TabIndex = 31;
+            this.LimpiarTodo_Boton.Text = "LIMPIAR TODO";
+            this.LimpiarTodo_Boton.UseVisualStyleBackColor = true;
+            this.LimpiarTodo_Boton.Click += new System.EventHandler(this.LimpiarTodo_Boton_Click);
             // 
             // PvValor_textBox
             // 
@@ -298,11 +300,11 @@
             // label16
             // 
             this.label16.AutoSize = true;
-            this.label16.Location = new System.Drawing.Point(8, 22);
+            this.label16.Location = new System.Drawing.Point(19, 27);
             this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(21, 13);
+            this.label16.Size = new System.Drawing.Size(14, 13);
             this.label16.TabIndex = 34;
-            this.label16.Text = "PV";
+            this.label16.Text = "Z";
             // 
             // label17
             // 
@@ -329,7 +331,7 @@
             this.groupBox1.Controls.Add(this.label15);
             this.groupBox1.Controls.Add(this.PvMes_textBox);
             this.groupBox1.Controls.Add(this.label16);
-            this.groupBox1.Location = new System.Drawing.Point(12, 12);
+            this.groupBox1.Location = new System.Drawing.Point(203, 21);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(410, 54);
             this.groupBox1.TabIndex = 39;
@@ -398,16 +400,19 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(797, 396);
+            this.ClientSize = new System.Drawing.Size(797, 346);
             this.Controls.Add(this.groupBox4);
             this.Controls.Add(this.groupBox3);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
-            this.Controls.Add(this.button1);
+            this.Controls.Add(this.LimpiarTodo_Boton);
             this.Controls.Add(this.Limpiar_Boton);
             this.Controls.Add(this.Calcular_Boton);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.MaximizeBox = false;
             this.Name = "Form1";
-            this.Text = "Calculadora IVA 0.0.2";
+            this.Text = "Calculadora IVA";
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             this.groupBox2.ResumeLayout(false);
@@ -443,7 +448,7 @@
         private System.Windows.Forms.Label PvMenorResultado_label;
         private System.Windows.Forms.Label PvMas_label;
         private System.Windows.Forms.Label PvMenor_label;
-        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button LimpiarTodo_Boton;
         private System.Windows.Forms.TextBox PvValor_textBox;
         private System.Windows.Forms.Label label15;
         private System.Windows.Forms.Label label16;
